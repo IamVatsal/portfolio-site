@@ -68,8 +68,24 @@ export const MARQUEE_ITEMS = [
 
 export const PROJECTS: Project[] = [
   {
+    id: 'netlab-3d',
+    number: '01', // Update to match its sequence in your array
+    title: 'NetLab 3D — Interactive 3D Network Topology Simulator',
+    tagline: '3D WEB / NETWORKING',
+    summary: 'An interactive browser-based 3D network simulator that visualizes packet routing, topology presets, and real-time network state using Three.js and React.',
+    category: 'web',
+    tech: ['React', 'TypeScript', 'Three.js', 'Vite', 'Firebase', 'Firestore', 'Tailwind CSS'],
+    problem: 'Understanding packet flow, routing behavior, and complex network architectures through static 2D diagrams or CLI-heavy tools creates a steep learning curve for students and engineers.',
+    solution: 'Built a spatial 3D network simulation studio powered by a custom TypeScript simulation engine (`src/sim`) and Three.js rendering pipeline (`src/three`). Features interactive node inspection, preset network topologies, serialization for saving/loading states, and cloud persistence via Firebase Firestore.',
+    architecture: 'React UI & Inspector → TypeScript Simulation Engine → Three.js 3D Scene Renderer → State Serialization → Firebase Firestore Persistence',
+    keyTakeaway: 'Decoupling deterministic simulation logic from the 3D render loop ensures smooth frame rates, predictable packet state transitions, and clean state serialization.',
+    githubUrl: 'https://github.com/IamVatsal/netlab-3d',
+    liveUrl: 'https://netlab3d.vatsal.live/',
+    isPrivate: false
+  },
+  {
     id: 'smart-helmet',
-    number: '01',
+    number: '02',
     title: 'Smart Helmet — IoT Emergency Accident Alert System',
     tagline: 'HARDWARE / CLOUD',
     summary: 'A complete IoT-to-cloud workflow that detects abnormal acceleration, gives riders a cancellation window, and sends emergency email alerts with live location.',
@@ -85,7 +101,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'nanonet',
-    number: '02',
+    number: '03',
     title: 'NanoNet — Neural Network From Scratch',
     tagline: 'FUNDAMENTALS / ML',
     summary: 'A fully functional multi-layer neural network framework built entirely from scratch using only Python and NumPy.',
@@ -101,7 +117,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'grounded-rag',
-    number: '03',
+    number: '04',
     title: 'Grounded RAG System for Technical Knowledge',
     tagline: 'AI / RETRIEVAL',
     summary: 'A retrieval-augmented generation pipeline using vector embeddings, Qdrant, and query rewriting to prioritize grounded technical answers.',
@@ -117,7 +133,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'deaths-job',
-    number: '04',
+    number: '05',
     title: "Death's Job — 2D Game in Pygame",
     tagline: 'REAL-TIME / PLAY',
     summary: 'A close-to-the-code arcade game with a hand-rolled loop, physics updates, collision handling, and state management.',
@@ -133,7 +149,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'blog-app',
-    number: '05',
+    number: '06',
     title: 'Blog App — Next.js 14 Full-Stack Platform',
     tagline: 'WEB / FULL STACK',
     summary: 'A hybrid-rendered blogging platform with Server Components, MongoDB, NextAuth Google OAuth, pagination, and performance-minded queries.',
@@ -149,7 +165,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'book-notes',
-    number: '06',
+    number: '07',
     title: 'Book Notes WebApp',
     tagline: 'WEB / PRODUCT',
     summary: 'A full-stack notes app for adding, editing, categorizing, searching, and sorting reading notes with Google OAuth and local auth.',
@@ -160,7 +176,7 @@ export const PROJECTS: Project[] = [
     architecture: 'Responsive UI Client → Node.js / Express Routing → Passport Session Middleware → PostgreSQL Relational Tables (Books & Notes)',
     keyTakeaway: 'Relational integrity and index optimization in PostgreSQL provide immediate speed and consistency advantages over unstructured document stores for relational data.',
     githubUrl: 'https://github.com/IamVatsal/Book-Notes-WebApp',
-    liveUrl: 'https://book-notes-webapp.onrender.com/',
+    liveUrl: '#',
     isPrivate: false
   }
 ];

@@ -103,7 +103,7 @@ const ContactCTA: React.FC = () => {
                     value={formState.name}
                     onChange={(e) => setFormState({ ...formState, name: e.target.value })}
                     placeholder="Ada Lovelace"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-black/10 border border-white/15 text-white placeholder-white/40 text-xs sm:text-sm focus:outline-none  transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-black/10 border border-white/15 text-white placeholder-white/40 text-xs sm:text-sm focus:outline-none transition-colors"
                   />
                 </div>
 
@@ -117,7 +117,7 @@ const ContactCTA: React.FC = () => {
                     value={formState.email}
                     onChange={(e) => setFormState({ ...formState, email: e.target.value })}
                     placeholder="ada@example.com"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-black/10 border border-white/15 text-white placeholder-white/40 text-xs sm:text-sm focus:outline-none  transition-colors"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-black/10 border border-white/15 text-white placeholder-white/40 text-xs sm:text-sm focus:outline-none transition-colors"
                   />
                 </div>
 
