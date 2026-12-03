@@ -1,5 +1,8 @@
+"use client";
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { SKILL_ROWS } from '../Utils/constants';
+import { Reveal, StaggerContainer, StaggerItem, ParallaxLayer, SPRING_SNAPPY } from './MotionPrimitives';
 
 const Skills: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
@@ -7,67 +10,83 @@ const Skills: React.FC = () => {
   return (
     <section id="skills" className="py-20 md:py-28 relative">
       <div className="max-w-6xl mx-auto px-6">
-        
-        {/* Section Header */}
-        <div className="mb-12">
-          <div className="flex items-center gap-3 mb-3">
-            <span className="mono text-xs font-semibold text-[#3F72AF] tracking-wider uppercase">
-              04 — THE TOOLBOX
-            </span>
-          </div>
-
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#DBE2EF] dark:border-[#3F72AF]/20">
-            <div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#112D4E] dark:text-[#F9F7F7] mb-2">
-                Useful at different layers.
-              </h2>
-              <p className="text-sm sm:text-base text-[#112D4E]/70 dark:text-[#DBE2EF]/80 max-w-xl">
-                A toolkit honed from silicon registers up to modern distributed cloud systems.
-              </p>
+        {/* Section Header with Parallax */}
+        <ParallaxLayer offset={14}>
+          <Reveal className="mb-12">
+            <div className="flex items-center gap-3 mb-3">
+              <span className="mono text-xs font-semibold text-[#2563EB] dark:text-[#60A5FA] tracking-wider">
+                04. The Toolbox
+              </span>
             </div>
-            <div className="mono text-xs text-[#112D4E]/50 dark:text-[#DBE2EF]/50">
-              6 Core Layers
-            </div>
-          </div>
-        </div>
 
-        {/* Editorial Table Matching the Screenshot */}
-        <div className="overflow-x-auto">
-          <div className="min-w-160 divide-y divide-[#DBE2EF] dark:divide-[#3F72AF]/20 border-b border-[#DBE2EF] dark:border-[#3F72AF]/20">
-            {SKILL_ROWS.map((row) => (
-              <div
-                key={row.category}
-                onMouseEnter={() => setActiveCategory(row.category)}
-                onMouseLeave={() => setActiveCategory(null)}
-                className={`grid grid-cols-12 py-5 px-4 transition-colors duration-150 ${
-                  activeCategory === row.category 
-                    ? 'bg-[#DBE2EF]/30 dark:bg-[#112D4E]/50' 
-                    : 'hover:bg-[#DBE2EF]/15 dark:hover:bg-[#112D4E]/20'
-                }`}
-              >
-                {/* Category Column (3 cols) */}
-                <div className="col-span-3 pr-4 flex items-center">
-                  <span className="mono text-xs sm:text-sm font-semibold text-[#3F72AF] dark:text-[#DBE2EF]">
-                    {row.category}
-                  </span>
-                </div>
-
-                {/* Skills Row (9 cols) */}
-                <div className="col-span-9 flex flex-wrap items-center gap-x-6 gap-y-2">
-                  {row.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="text-xs sm:text-sm text-[#112D4E]/90 dark:text-[#F9F7F7] font-normal hover:text-[#3F72AF] dark:hover:text-[#DBE2EF] transition-colors cursor-default"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#E2E8F0] dark:border-[#1E293B]">
+              <div>
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#0F172A] dark:text-[#F1F5F9] mb-2 text-balance">
+                  Useful at different layers.
+                </h2>
+                <p className="text-sm sm:text-base text-[#475569] dark:text-[#94A3B8] max-w-xl">
+                  A toolkit honed from silicon registers up to modern distributed cloud systems.
+                </p>
               </div>
-            ))}
-          </div>
-        </div>
+              <div className="mono text-xs text-[#64748B] dark:text-[#94A3B8] tabular-nums">
+                {SKILL_ROWS.length} Core Layers
+              </div>
+            </div>
+          </Reveal>
+        </ParallaxLayer>
 
+        {/* Interactive Editorial Table with Parallax Depth */}
+        <ParallaxLayer offset={12}>
+          <div className="overflow-x-auto scrollbar-none">
+            <StaggerContainer
+              className="min-w-[600px] divide-y divide-[#E2E8F0] dark:divide-[#1E293B] border-b border-[#E2E8F0] dark:border-[#1E293B]"
+            >
+              {SKILL_ROWS.map((row) => {
+                const isHovered = activeCategory === row.category;
+                return (
+                  <StaggerItem key={row.category}>
+                    <div
+                      onMouseEnter={() => setActiveCategory(row.category)}
+                      onMouseLeave={() => setActiveCategory(null)}
+                      className="relative grid grid-cols-12 py-5 px-4 transition-colors duration-150"
+                    >
+                      {isHovered && (
+                        <motion.div
+                          layoutId="skills-row-highlight"
+                          transition={SPRING_SNAPPY}
+                          className="absolute inset-0 bg-[#F1F5F9] dark:bg-[#111622] rounded-lg -z-10"
+                        />
+                      )}
+
+                      <div className="col-span-4 sm:col-span-3 pr-4 flex items-center">
+                        <span
+                          className={`mono text-xs sm:text-sm font-semibold transition-colors ${
+                            isHovered
+                              ? 'text-[#2563EB] dark:text-[#60A5FA]'
+                              : 'text-[#0F172A] dark:text-[#CBD5E1]'
+                          }`}
+                        >
+                          {row.category}
+                        </span>
+                      </div>
+
+                      <div className="col-span-8 sm:col-span-9 flex flex-wrap items-center gap-x-6 gap-y-2">
+                        {row.skills.map((skill) => (
+                          <span
+                            key={skill}
+                            className="text-xs sm:text-sm text-[#334155] dark:text-[#CBD5E1] font-normal hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors cursor-default"
+                          >
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </StaggerItem>
+                );
+              })}
+            </StaggerContainer>
+          </div>
+        </ParallaxLayer>
       </div>
     </section>
   );

@@ -1,54 +1,79 @@
+"use client";
 import React from 'react';
+import { motion } from 'framer-motion';
 import { PHILOSOPHY } from '../Utils/constants';
+import {
+  Reveal,
+  StaggerContainer,
+  StaggerItem,
+  ParallaxLayer,
+  useIsDesktop,
+  EASE_OUT_EXPO,
+} from './MotionPrimitives';
 
 const Philosophy: React.FC = () => {
+  const isDesktop = useIsDesktop();
+
   return (
     <section id="philosophy" className="py-20 md:py-28 relative">
       <div className="max-w-6xl mx-auto px-6">
-        
-        {/* Section Header */}
-        <div className="mb-12">
-          <div className="flex items-center gap-3 mb-3">
-            <span className="mono text-xs font-semibold text-[#3F72AF] tracking-wider uppercase">
-              06 — WORKING THEORY
-            </span>
-          </div>
-
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#DBE2EF] dark:border-[#3F72AF]/20">
-            <div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#112D4E] dark:text-[#F9F7F7] mb-2">
-                How I keep the signal clear.
-              </h2>
-              <p className="text-sm sm:text-base text-[#112D4E]/70 dark:text-[#DBE2EF]/80 max-w-xl">
-                Guiding tenets that preserve focus across messy domains and complex stacks.
-              </p>
+        {/* Section Header with Parallax */}
+        <ParallaxLayer offset={14}>
+          <Reveal className="mb-12">
+            <div className="flex items-center gap-3 mb-3">
+              <span className="mono text-xs font-semibold text-[#2563EB] dark:text-[#60A5FA] tracking-wider">
+                06. Working Theory
+              </span>
             </div>
-            <div className="mono text-xs text-[#112D4E]/50 dark:text-[#DBE2EF]/50">
-              First Principles
-            </div>
-          </div>
-        </div>
 
-        {/* 3 Column Notes Grid Matching Photo */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {PHILOSOPHY.map((item) => (
-            <div
-              key={item.number}
-              className="p-6 rounded-xl border border-[#DBE2EF] dark:border-[#3F72AF]/30 bg-[#DBE2EF]/20 dark:bg-[#112D4E]/20"
-            >
-              <div className="mono text-[11px] font-semibold text-[#3F72AF] dark:text-[#DBE2EF]/70 uppercase tracking-widest mb-4">
-                {item.number} / NOTE
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#E2E8F0] dark:border-[#1E293B]">
+              <div>
+                <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#0F172A] dark:text-[#F1F5F9] mb-2 text-balance">
+                  How I keep the signal clear.
+                </h2>
+                <p className="text-sm sm:text-base text-[#475569] dark:text-[#94A3B8] max-w-xl">
+                  Guiding tenets that preserve focus across messy domains and complex stacks.
+                </p>
               </div>
-              <h3 className="text-xl font-bold tracking-tight text-[#112D4E] dark:text-[#F9F7F7] mb-3">
-                {item.title}
-              </h3>
-              <p className="text-sm text-[#112D4E]/75 dark:text-[#DBE2EF]/80 leading-relaxed">
-                {item.content}
-              </p>
+              <div className="mono text-xs text-[#64748B] dark:text-[#94A3B8]">
+                First Principles
+              </div>
             </div>
-          ))}
-        </div>
+          </Reveal>
+        </ParallaxLayer>
 
+        {/* 3 Column Notes Grid with Staggered Column Parallax */}
+        <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {PHILOSOPHY.map((item, index) => {
+            const columnOffset = isDesktop
+              ? index % 3 === 1
+                ? 28
+                : 12
+              : 8;
+
+            return (
+              <StaggerItem key={item.number} className="h-full">
+                <ParallaxLayer offset={columnOffset} className="h-full">
+                  <motion.div
+                    whileHover={{ y: -3 }}
+                    transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
+                    className="h-full p-7 rounded-2xl border border-[#E2E8F0] dark:border-[#1E293B] bg-white dark:bg-[#111622] hover:border-[#2563EB]/40 dark:hover:border-[#3B82F6]/50 transition-colors"
+                  >
+                    <div className="mono text-xs font-semibold text-[#2563EB] dark:text-[#60A5FA] tracking-wider mb-4 tabular-nums">
+                      {item.number} · Principle
+                    </div>
+                    <h3 className="text-xl font-bold tracking-tight text-[#0F172A] dark:text-[#F1F5F9] mb-3">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm text-[#475569] dark:text-[#CBD5E1] leading-relaxed">
+                      {item.content}
+                    </p>
+                  </motion.div>
+                </ParallaxLayer>
+              </StaggerItem>
+            );
+          })}
+        </StaggerContainer>
       </div>
     </section>
   );
