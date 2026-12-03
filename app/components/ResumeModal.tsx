@@ -75,7 +75,7 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
             </div>
 
             {/* Scrollable Resume Document */}
-            <div className="min-h-0 p-8 sm:p-12 overflow-y-auto overscroll-contain font-sans leading-relaxed text-[#334155] dark:text-[#CBD5E1] bg-white dark:bg-[#111622]">
+            <div className="min-h-0 p-8 sm:p-12 overflow-y-auto overscroll-contain font-sans leading-relaxed text-[#334155] dark:text-[#CBD5E1] bg-white dark:bg-[#111622] scrollbar-none">
               {/* Header */}
               <div className="border-b-2 border-[#0F172A] dark:border-[#1E293B] pb-6 mb-6">
                 <h1 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-[#F1F5F9] tracking-tight mb-2">
