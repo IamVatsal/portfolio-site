@@ -12,8 +12,8 @@ const Skills: React.FC = () => {
     <section id="skills" className="py-24 md:py-32 relative">
       <div className="max-w-6xl mx-auto px-6">
         {/* Section Header with Parallax */}
-        <ParallaxLayer offset={42}>
-          <Reveal className="mb-14">
+        <ParallaxLayer offset={18}>
+          <Reveal className="mb-12">
             <div className="flex items-center gap-3 mb-3">
               <span className="mono text-xs font-semibold text-[#2563EB] dark:text-[#60A5FA] tracking-wider">
                 04. The Toolbox
@@ -37,7 +37,7 @@ const Skills: React.FC = () => {
         </ParallaxLayer>
 
         {/* Interactive Editorial Table with Parallax Depth */}
-        <ParallaxLayer offset={isDesktop ? 82 : 22} scaleRange={isDesktop ? [0.98, 0.99] : undefined}>
+        <ParallaxLayer offset={isDesktop ? 28 : 10}>
           <div className="overflow-x-auto scrollbar-none">
             <StaggerContainer
               className="min-w-[600px] divide-y divide-[#E2E8F0] dark:divide-[#1E293B] border-b border-[#E2E8F0] dark:border-[#1E293B]"

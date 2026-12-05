@@ -62,11 +62,6 @@ const HeroToWorkTransition: React.FC<HeroToWorkTransitionProps> = ({ onNavigate 
     [0, 1],
     prefersReducedMotion ? [0, 0] : [0, 360]
   );
-  const bridgeY = useTransform(
-    smoothProgress,
-    [0, 1],
-    prefersReducedMotion ? [0, 0] : [38, -38]
-  );
 
   return (
     <div
@@ -99,10 +94,7 @@ const HeroToWorkTransition: React.FC<HeroToWorkTransitionProps> = ({ onNavigate 
         </motion.div>
 
         {/* Expanding Horizon Line + Interactive Scroll Bridge Node */}
-        <motion.div
-          style={{ y: bridgeY }}
-          className="relative flex items-center justify-center my-6 will-change-transform"
-        >
+        <div className="relative flex items-center justify-center my-6">
           <motion.div
             style={{ scaleX: lineScale }}
             className="w-full h-[1px] bg-gradient-to-r from-transparent via-[#CBD5E1] dark:via-[#1E293B] to-transparent origin-center"
@@ -129,7 +121,7 @@ const HeroToWorkTransition: React.FC<HeroToWorkTransitionProps> = ({ onNavigate 
               <ArrowDown className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#60A5FA] group-hover:translate-y-0.5 transition-transform" />
             </motion.button>
           </MagneticWrapper>
-        </motion.div>
+        </div>
 
         {/* Opposing Kinetic Typography Rail 2 */}
         <motion.div

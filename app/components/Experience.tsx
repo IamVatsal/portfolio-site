@@ -12,8 +12,8 @@ const Experience: React.FC = () => {
     <section id="experience" className="py-20 md:py-28 relative">
       <div className="max-w-6xl mx-auto px-6">
         {/* Section Header with Parallax */}
-        <ParallaxLayer offset={42}>
-          <Reveal className="mb-14">
+        <ParallaxLayer offset={18}>
+          <Reveal className="mb-12">
             <div className="flex items-center gap-3 mb-3">
               <span className="mono text-xs font-semibold text-[#2563EB] dark:text-[#60A5FA] tracking-wider">
                 03. Experience
@@ -37,7 +37,7 @@ const Experience: React.FC = () => {
         </ParallaxLayer>
 
         {/* Experience Cards */}
-        <ParallaxLayer offset={isDesktop ? -52 : 20} scaleRange={isDesktop ? [0.975, 0.99] : undefined}>
+        <ParallaxLayer offset={isDesktop ? -22 : 10}>
           <StaggerContainer className="space-y-8">
             {EXPERIENCE.map((exp) => (
               <StaggerItem key={exp.id}>

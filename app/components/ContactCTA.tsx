@@ -40,11 +40,11 @@ const ContactCTA: React.FC = () => {
     mass: 0.65,
   });
 
-  const glowY = useTransform(smoothScroll, [0, 1], prefersReducedMotion ? [0, 0] : [-110, 110]);
+  const glowY = useTransform(smoothScroll, [0, 1], prefersReducedMotion ? [0, 0] : [-48, 48]);
   const glowScale = useTransform(
     smoothScroll,
     [0, 0.5, 1],
-    prefersReducedMotion ? [1, 1, 1] : [0.85, 1.22, 0.9]
+    prefersReducedMotion ? [1, 1, 1] : [0.92, 1.1, 0.95]
   );
 
   const handleCopyEmail = () => {
@@ -85,7 +85,7 @@ const ContactCTA: React.FC = () => {
       <div className="max-w-6xl mx-auto px-6 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Column */}
-          <ParallaxLayer offset={isDesktop ? 38 : 16} className="lg:col-span-7">
+          <ParallaxLayer offset={isDesktop ? 16 : 8} className="lg:col-span-7">
             <Reveal>
               <div className="mono text-xs font-semibold text-white/75 dark:text-[#60A5FA] tracking-wider mb-4">
                 07. Contact
@@ -190,11 +190,7 @@ const ContactCTA: React.FC = () => {
           </ParallaxLayer>
 
           {/* Right Column: Interactive Direct Message Form */}
-          <ParallaxLayer
-            offset={isDesktop ? -72 : 20}
-            scaleRange={isDesktop ? [0.97, 1.01] : undefined}
-            className="lg:col-span-5"
-          >
+          <ParallaxLayer offset={isDesktop ? -28 : 10} className="lg:col-span-5">
             <Reveal delay={0.1}>
               <div className="bg-white/12 dark:bg-[#111622] rounded-2xl p-7 border border-white/20 dark:border-[#1E293B] shadow-2xl backdrop-blur-md">
                 <AnimatePresence mode="wait">

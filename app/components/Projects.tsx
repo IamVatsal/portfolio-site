@@ -33,8 +33,8 @@ const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
       <SectionBackdrop variant="projects" />
       <div className="max-w-6xl mx-auto px-6 relative z-10">
         {/* Section Header with Parallax */}
-        <ParallaxLayer offset={40}>
-          <Reveal className="mb-16">
+        <ParallaxLayer offset={18}>
+          <Reveal className="mb-14">
             <div className="flex items-center justify-between mb-3">
               <span className="mono text-xs font-semibold text-[#2563EB] dark:text-[#60A5FA] tracking-wider">
                 02. Selected Work
@@ -90,9 +90,9 @@ const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
             {filteredProjects.map((project, index) => {
               const columnOffset = isDesktop
                 ? index % 2 === 0
-                  ? 28
-                  : 94
-                : 18;
+                  ? 14
+                  : 38
+                : 10;
 
               return (
                 <motion.div
@@ -108,11 +108,7 @@ const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
                   }}
                   className="h-full"
                 >
-                  <ParallaxLayer
-                    offset={columnOffset}
-                    scaleRange={isDesktop ? [0.97, 0.985] : undefined}
-                    className="h-full"
-                  >
+                  <ParallaxLayer offset={columnOffset} className="h-full">
                     <motion.article
                       whileHover={{ y: -4 }}
                       transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}

@@ -187,32 +187,32 @@ export const ParallaxBackground: React.FC = () => {
   const gridY = useTransform(
     smoothScroll,
     [0, 1],
-    prefersReducedMotion ? ['0%', '0%'] : ['0%', '-26%']
+    prefersReducedMotion ? ['0%', '0%'] : ['0%', '-16%']
   );
   const spotlightY = useTransform(
     smoothScroll,
     [0, 1],
-    prefersReducedMotion ? ['0%', '0%'] : ['-10%', '26%']
+    prefersReducedMotion ? ['0%', '0%'] : ['-6%', '14%']
   );
   const spotlightScale = useTransform(
     smoothScroll,
     [0, 0.5, 1],
-    prefersReducedMotion ? [1, 1, 1] : [0.92, 1.18, 0.96]
+    prefersReducedMotion ? [1, 1, 1] : [0.96, 1.1, 0.98]
   );
   const counterGlowY = useTransform(
     smoothScroll,
     [0, 1],
-    prefersReducedMotion ? ['0%', '0%'] : ['22%', '-24%']
+    prefersReducedMotion ? ['0%', '0%'] : ['12%', '-14%']
   );
   const leftRailY = useTransform(
     smoothScroll,
     [0, 1],
-    prefersReducedMotion ? [0, 0] : [-180, 220]
+    prefersReducedMotion ? [0, 0] : [-100, 110]
   );
   const rightRailY = useTransform(
     smoothScroll,
     [0, 1],
-    prefersReducedMotion ? [0, 0] : [200, -180]
+    prefersReducedMotion ? [0, 0] : [110, -100]
   );
 
   return (

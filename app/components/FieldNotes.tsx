@@ -26,8 +26,8 @@ const FieldNotes: React.FC<FieldNotesProps> = ({ onSelectNote }) => {
       <SectionBackdrop variant="notes" />
       <div className="max-w-6xl mx-auto px-6 relative z-10">
         {/* Section Header with Parallax */}
-        <ParallaxLayer offset={44}>
-          <Reveal className="mb-16">
+        <ParallaxLayer offset={18}>
+          <Reveal className="mb-14">
             <div className="flex items-center gap-3 mb-3">
               <span className="mono text-xs font-semibold text-[#2563EB] dark:text-[#60A5FA] tracking-wider">
                 05. Field Notes
@@ -63,17 +63,13 @@ const FieldNotes: React.FC<FieldNotesProps> = ({ onSelectNote }) => {
             const isFeatured = note.featured;
             const columnOffset = isDesktop
               ? index % 3 === 1
-                ? 105
-                : 28
-              : 18;
+                ? 40
+                : 14
+              : 10;
 
             return (
               <StaggerItem key={note.id} className="h-full">
-                <ParallaxLayer
-                  offset={columnOffset}
-                  scaleRange={isDesktop ? [0.975, 0.985] : undefined}
-                  className="h-full"
-                >
+                <ParallaxLayer offset={columnOffset} className="h-full">
                   <motion.article
                     whileHover={{ y: -4 }}
                     transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
