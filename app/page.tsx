@@ -17,9 +17,23 @@ import Footer from './components/Footer';
 import ProjectModal from './components/ProjectModal';
 import ResumeModal from './components/ResumeModal';
 import NoteModal from './components/NoteModal';
+import SectionTransitionOverlay, { SectionTransitionData } from './components/SectionTransitionOverlay';
+import ScrollProgressButton from './components/ScrollProgressButton';
 import { Project, FieldNote } from './Utils/types';
 
 const SECTION_IDS: NavSectionId[] = ['top', 'work', 'experience', 'skills', 'writing', 'contact'];
+
+const SECTION_TRANSITION_META: Record<
+  string,
+  { number: string; title: string; subtitle: string }
+> = {
+  '#top': { number: '01', title: 'Overview', subtitle: 'Engineering & Systems' },
+  '#work': { number: '02', title: 'Selected Work', subtitle: 'Projects With Receipts' },
+  '#experience': { number: '03', title: 'Experience', subtitle: 'Production Engineering' },
+  '#skills': { number: '04', title: 'The Toolbox', subtitle: 'Silicon To Cloud' },
+  '#writing': { number: '05', title: 'Field Notes', subtitle: 'Essays & Architecture' },
+  '#contact': { number: '07', title: 'Contact', subtitle: 'Start A Conversation' },
+};
 
 function subscribeTheme(callback: () => void) {
   const observer = new MutationObserver(callback);
@@ -64,6 +78,8 @@ const App: React.FC = () => {
   const [selectedNote, setSelectedNote] = useState<FieldNote | null>(null);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [introRevealed, setIntroRevealed] = useState(false);
+  const [navTransition, setNavTransition] = useState<SectionTransitionData | null>(null);
+  const [showScrollTop, setShowScrollTop] = useState(false);
 
   const darkMode = useSyncExternalStore(subscribeTheme, getThemeSnapshot, getServerThemeSnapshot);
   const isIntroBlocking = useSyncExternalStore(
@@ -121,6 +137,7 @@ const App: React.FC = () => {
     const handleScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 36);
+      setShowScrollTop(y > 340);
       if (y < 90) {
         setActiveSection('top');
       } else if (window.innerHeight + y >= document.documentElement.scrollHeight - 70) {
@@ -156,17 +173,51 @@ const App: React.FC = () => {
     };
   }, []);
 
-  const scrollToSection = useCallback((target: string) => {
+  const jumpToTarget = useCallback((target: string) => {
+    const offset = target === '#top' ? 0 : -88;
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, {
-        offset: target === '#top' ? 0 : -88,
-      });
+      lenisRef.current.scrollTo(target, { offset, immediate: true });
     } else if (target === '#top') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'auto' });
     } else {
       const el = document.querySelector(target);
-      el?.scrollIntoView({ behavior: 'smooth' });
+      if (el) {
+        const top = el.getBoundingClientRect().top + window.scrollY + offset;
+        window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+      }
     }
+  }, []);
+
+  const scrollToSection = useCallback(
+    (target: string, options?: { withTransition?: boolean }) => {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const meta = SECTION_TRANSITION_META[target];
+
+      if (options?.withTransition && !prefersReducedMotion && meta) {
+        setNavTransition({
+          key: Date.now(),
+          target,
+          ...meta,
+        });
+        return;
+      }
+
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(target, {
+          offset: target === '#top' ? 0 : -88,
+        });
+      } else if (target === '#top') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        const el = document.querySelector(target);
+        el?.scrollIntoView({ behavior: 'smooth' });
+      }
+    },
+    []
+  );
+
+  const handleTransitionFinish = useCallback(() => {
+    setNavTransition(null);
   }, []);
 
   const toggleDarkMode = useCallback(() => {
@@ -200,8 +251,15 @@ const App: React.FC = () => {
           onNavigate={scrollToSection}
         />
 
+        {/* Navbar Section Shutter Transition Overlay */}
+        <SectionTransitionOverlay
+          transition={navTransition}
+          onJumpToTarget={jumpToTarget}
+          onFinish={handleTransitionFinish}
+        />
+
         {/* Main Content Sections */}
-        <main>
+        <main className="overflow-x-clip">
           <Hero onNavigate={scrollToSection} ready={heroReady} />
           <HeroToWorkTransition onNavigate={scrollToSection} />
           <Projects onSelectProject={(project) => setSelectedProject(project)} />
@@ -232,6 +290,19 @@ const App: React.FC = () => {
         <NoteModal
           note={selectedNote}
           onClose={() => setSelectedNote(null)}
+        />
+
+        {/* Floating Scroll Progress Ring + Back-to-Top Button */}
+        <ScrollProgressButton
+          visible={
+            showScrollTop &&
+            !selectedProject &&
+            !selectedNote &&
+            !isResumeOpen &&
+            heroReady &&
+            !navTransition
+          }
+          onScrollToTop={() => scrollToSection('#top')}
         />
 
         {/* Multi-Plane Parallax Architectural Grid + Obsidian Spotlight */}

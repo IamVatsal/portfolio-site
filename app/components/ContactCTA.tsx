@@ -10,11 +10,15 @@ import {
 } from 'framer-motion';
 import { USER_INFO } from '../Utils/constants';
 import { ArrowUpRight, Copy, Check, Send } from 'lucide-react';
-import { Reveal, ParallaxLayer, useIsDesktop, SPRING_SNAPPY, EASE_OUT_EXPO } from './MotionPrimitives';
+import { Reveal, ParallaxLayer, MagneticWrapper, useIsDesktop, SPRING_SNAPPY, EASE_OUT_EXPO } from './MotionPrimitives';
+import SectionBackdrop from './SectionBackdrop';
+
+const BURST_ANGLES = [0, 60, 120, 180, 240, 300];
 
 const ContactCTA: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const [copied, setCopied] = useState(false);
+  const [copyBurstKey, setCopyBurstKey] = useState(0);
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [formState, setFormState] = useState({
     name: '',
@@ -31,22 +35,26 @@ const ContactCTA: React.FC = () => {
   });
 
   const smoothScroll = useSpring(scrollYProgress, {
-    stiffness: 140,
-    damping: 26,
-    mass: 0.6,
+    stiffness: 130,
+    damping: 24,
+    mass: 0.65,
   });
 
-  const gridY = useTransform(smoothScroll, [0, 1], prefersReducedMotion ? [0, 0] : [-28, 28]);
-  const glowY = useTransform(smoothScroll, [0, 1], prefersReducedMotion ? [0, 0] : [36, -36]);
+  const glowY = useTransform(smoothScroll, [0, 1], prefersReducedMotion ? [0, 0] : [-110, 110]);
   const glowScale = useTransform(
     smoothScroll,
     [0, 0.5, 1],
-    prefersReducedMotion ? [1, 1, 1] : [0.92, 1.08, 0.96]
+    prefersReducedMotion ? [1, 1, 1] : [0.85, 1.22, 0.9]
   );
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText(USER_INFO.email);
+    try {
+      navigator.clipboard?.writeText(USER_INFO.email);
+    } catch {
+      // Ignore clipboard permission rejections cleanly
+    }
     setCopied(true);
+    setCopyBurstKey((k) => k + 1);
     setTimeout(() => setCopied(false), 2500);
   };
 
@@ -60,21 +68,9 @@ const ContactCTA: React.FC = () => {
     <section
       id="contact"
       ref={sectionRef}
-      className="w-full bg-[#2563EB] dark:bg-[#0D131F] text-white py-20 md:py-28 relative overflow-hidden border-t border-transparent dark:border-[#1E293B]"
+      className="w-full bg-[#2563EB] dark:bg-[#0D131F] text-white py-24 md:py-32 relative overflow-hidden border-t border-transparent dark:border-[#1E293B]"
     >
-      {/* Parallax geometric background motif */}
-      <motion.div
-        style={{ y: gridY }}
-        className="absolute -inset-y-12 inset-x-0 opacity-10 dark:opacity-15 pointer-events-none will-change-transform"
-      >
-        <div
-          className="w-full h-full"
-          style={{
-            backgroundImage: 'radial-gradient(rgba(255,255,255,0.7) 1px, transparent 1px)',
-            backgroundSize: '28px 28px',
-          }}
-        />
-      </motion.div>
+      <SectionBackdrop variant="contact" />
 
       <motion.div
         style={{ y: glowY, scale: glowScale }}
@@ -89,7 +85,7 @@ const ContactCTA: React.FC = () => {
       <div className="max-w-6xl mx-auto px-6 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Column */}
-          <ParallaxLayer offset={14} className="lg:col-span-7">
+          <ParallaxLayer offset={isDesktop ? 38 : 16} className="lg:col-span-7">
             <Reveal>
               <div className="mono text-xs font-semibold text-white/75 dark:text-[#60A5FA] tracking-wider mb-4">
                 07. Contact
@@ -110,20 +106,77 @@ const ContactCTA: React.FC = () => {
                   <ArrowUpRight className="w-5 h-5" />
                 </a>
 
-                <motion.button
-                  onClick={handleCopyEmail}
-                  whileTap={{ scale: 0.94 }}
-                  transition={SPRING_SNAPPY}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 dark:bg-[#161D2C] dark:border dark:border-[#1E293B] dark:hover:border-[#3B82F6]/60 text-white text-xs mono transition-colors cursor-pointer"
-                  title="Copy email to clipboard"
-                >
-                  {copied ? (
-                    <Check className="w-3.5 h-3.5 text-emerald-300" />
-                  ) : (
-                    <Copy className="w-3.5 h-3.5" />
-                  )}
-                  <span>{copied ? 'Copied' : 'Copy'}</span>
-                </motion.button>
+                <div className="relative inline-flex items-center">
+                  <AnimatePresence>
+                    {copyBurstKey > 0 && (
+                      <motion.div
+                        key={copyBurstKey}
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 flex items-center justify-center"
+                      >
+                        <motion.span
+                          initial={{ scale: 0.75, opacity: 0.75 }}
+                          animate={{ scale: 1.9, opacity: 0 }}
+                          transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
+                          className="absolute inset-0 rounded-lg border border-emerald-300"
+                        />
+                        {BURST_ANGLES.map((deg) => {
+                          const rad = (deg * Math.PI) / 180;
+                          const tx = Math.cos(rad) * 26;
+                          const ty = Math.sin(rad) * 18;
+                          return (
+                            <motion.span
+                              key={deg}
+                              initial={{ x: 0, y: 0, scale: 1, opacity: 1 }}
+                              animate={{ x: tx, y: ty, scale: 0.3, opacity: 0 }}
+                              transition={{ duration: 0.42, ease: EASE_OUT_EXPO }}
+                              className="absolute w-1.5 h-1.5 rounded-full bg-emerald-300"
+                            />
+                          );
+                        })}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  <motion.button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    whileHover={{ y: -1 }}
+                    whileTap={{ scale: 0.92 }}
+                    transition={SPRING_SNAPPY}
+                    className={`relative z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs mono transition-colors cursor-pointer ${
+                      copied
+                        ? 'bg-emerald-500/25 border border-emerald-300/60 text-white dark:bg-emerald-500/20 dark:border-emerald-400/50'
+                        : 'bg-white/15 hover:bg-white/25 dark:bg-[#161D2C] dark:border dark:border-[#1E293B] dark:hover:border-[#3B82F6]/60 text-white'
+                    }`}
+                    title="Copy email to clipboard"
+                  >
+                    <AnimatePresence mode="wait" initial={false}>
+                      {copied ? (
+                        <motion.span
+                          key="copied-icon"
+                          initial={{ scale: 0.5, rotate: -25, opacity: 0 }}
+                          animate={{ scale: 1, rotate: 0, opacity: 1 }}
+                          exit={{ scale: 0.5, opacity: 0 }}
+                          transition={{ duration: 0.16, ease: EASE_OUT_EXPO }}
+                        >
+                          <Check className="w-3.5 h-3.5 text-emerald-300" />
+                        </motion.span>
+                      ) : (
+                        <motion.span
+                          key="copy-icon"
+                          initial={{ scale: 0.7, opacity: 0 }}
+                          animate={{ scale: 1, opacity: 1 }}
+                          exit={{ scale: 0.7, opacity: 0 }}
+                          transition={{ duration: 0.14 }}
+                        >
+                          <Copy className="w-3.5 h-3.5" />
+                        </motion.span>
+                      )}
+                    </AnimatePresence>
+                    <span>{copied ? 'Copied!' : 'Copy'}</span>
+                  </motion.button>
+                </div>
               </div>
 
               <p className="text-base text-white/85 dark:text-[#CBD5E1] max-w-md font-normal mb-8">
@@ -137,7 +190,11 @@ const ContactCTA: React.FC = () => {
           </ParallaxLayer>
 
           {/* Right Column: Interactive Direct Message Form */}
-          <ParallaxLayer offset={isDesktop ? 28 : 12} className="lg:col-span-5">
+          <ParallaxLayer
+            offset={isDesktop ? -72 : 20}
+            scaleRange={isDesktop ? [0.97, 1.01] : undefined}
+            className="lg:col-span-5"
+          >
             <Reveal delay={0.1}>
               <div className="bg-white/12 dark:bg-[#111622] rounded-2xl p-7 border border-white/20 dark:border-[#1E293B] shadow-2xl backdrop-blur-md">
                 <AnimatePresence mode="wait">
@@ -223,16 +280,18 @@ const ContactCTA: React.FC = () => {
                         />
                       </div>
 
-                      <motion.button
-                        type="submit"
-                        whileHover={{ y: -1 }}
-                        whileTap={{ scale: 0.98 }}
-                        transition={SPRING_SNAPPY}
-                        className="w-full py-3 rounded-lg bg-white text-[#0F172A] hover:bg-[#F1F5F9] dark:bg-[#3B82F6] dark:text-white dark:hover:bg-[#60A5FA] dark:hover:text-[#090B10] font-bold text-xs mono tracking-wider flex items-center justify-center gap-2 transition-colors shadow-md cursor-pointer"
-                      >
-                        <Send className="w-3.5 h-3.5" />
-                        <span>Send Note</span>
-                      </motion.button>
+                      <MagneticWrapper strength={4} className="block w-full">
+                        <motion.button
+                          type="submit"
+                          whileHover={{ y: -1 }}
+                          whileTap={{ scale: 0.98 }}
+                          transition={SPRING_SNAPPY}
+                          className="w-full py-3 rounded-lg bg-white text-[#0F172A] hover:bg-[#F1F5F9] dark:bg-[#3B82F6] dark:text-white dark:hover:bg-[#60A5FA] dark:hover:text-[#090B10] font-bold text-xs mono tracking-wider flex items-center justify-center gap-2 transition-colors shadow-md cursor-pointer"
+                        >
+                          <Send className="w-3.5 h-3.5" />
+                          <span>Send Note</span>
+                        </motion.button>
+                      </MagneticWrapper>
                     </motion.form>
                   )}
                 </AnimatePresence>

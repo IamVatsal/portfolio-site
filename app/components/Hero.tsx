@@ -3,7 +3,8 @@ import React, { useRef, useState } from 'react';
 import { motion, useScroll, useTransform, useSpring, useReducedMotion } from 'framer-motion';
 import { USER_INFO } from '../Utils/constants';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
-import { EASE_OUT_EXPO, SPRING_SNAPPY, useIsDesktop } from './MotionPrimitives';
+import { EASE_OUT_EXPO, SPRING_SNAPPY, MagneticWrapper, useIsDesktop } from './MotionPrimitives';
+import SectionBackdrop from './SectionBackdrop';
 
 interface HeroProps {
   onNavigate: (target: string) => void;
@@ -22,26 +23,32 @@ const Hero: React.FC<HeroProps> = ({ onNavigate, ready = true }) => {
   });
 
   const smoothScroll = useSpring(scrollYProgress, {
-    stiffness: 160,
-    damping: 26,
-    mass: 0.5,
+    stiffness: 135,
+    damping: 24,
+    mass: 0.65,
   });
 
-  const gutterY = useTransform(smoothScroll, [0, 1], prefersReducedMotion ? [0, 0] : [0, 64]);
-  const copyY = useTransform(smoothScroll, [0, 1], prefersReducedMotion ? [0, 0] : [0, 18]);
+  const gutterY = useTransform(smoothScroll, [0, 1], prefersReducedMotion ? [0, 0] : [0, 145]);
+  const copyY = useTransform(smoothScroll, [0, 1], prefersReducedMotion ? [0, 0] : [0, 52]);
   const cardY = useTransform(
     smoothScroll,
     [0, 1],
-    prefersReducedMotion ? [0, 0] : isDesktop ? [0, -28] : [0, 16]
+    prefersReducedMotion ? [0, 0] : isDesktop ? [0, -105] : [0, 22]
+  );
+  const cardScale = useTransform(
+    smoothScroll,
+    [0, 1],
+    prefersReducedMotion || !isDesktop ? [1, 1] : [1, 1.035]
   );
 
   return (
     <section
       id="top"
       ref={sectionRef}
-      className="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden"
+      className="relative pt-28 pb-20 md:pt-36 md:pb-28 overflow-hidden"
     >
-      <div className="max-w-6xl mx-auto px-6">
+      <SectionBackdrop variant="hero" />
+      <div className="max-w-6xl mx-auto px-6 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           {/* Left Vertical Indicator Gutter */}
           <motion.div
@@ -92,7 +99,7 @@ const Hero: React.FC<HeroProps> = ({ onNavigate, ready = true }) => {
                 <span>{USER_INFO.headlineLine2}</span>
                 <span
                   aria-hidden="true"
-                  className="inline-block w-3 md:w-3.5 h-8 md:h-11 bg-[#2563EB] dark:bg-[ ] ml-2 blinking-cursor translate-y-0.5 rounded-[2px]"
+                  className="inline-block w-3 md:w-3.5 h-8 md:h-11 bg-[#2563EB] dark:bg-[#3B82F6] ml-2 blinking-cursor translate-y-0.5 rounded-[2px]"
                 />
               </span>
             </motion.h1>
@@ -114,20 +121,22 @@ const Hero: React.FC<HeroProps> = ({ onNavigate, ready = true }) => {
               transition={{ duration: 0.55, delay: 0.28, ease: EASE_OUT_EXPO }}
               className="flex flex-wrap items-center gap-4"
             >
-              <motion.a
-                href="#work"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('#work');
-                }}
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.97 }}
-                transition={SPRING_SNAPPY}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#0F172A] dark:bg-[#3B82F6] text-white text-xs mono font-semibold hover:bg-[#2563EB] dark:hover:bg-[#60A5FA] dark:hover:text-[#090B10] transition-colors shadow-sm group cursor-pointer"
-              >
-                <span>See the work</span>
-                <ArrowDown className="w-3.5 h-3.5 group-hover:translate-y-0.5 transition-transform" />
-              </motion.a>
+              <MagneticWrapper strength={6}>
+                <motion.a
+                  href="#work"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('#work');
+                  }}
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.97 }}
+                  transition={SPRING_SNAPPY}
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#0F172A] dark:bg-[#3B82F6] text-white text-xs mono font-semibold hover:bg-[#2563EB] dark:hover:bg-[#60A5FA] dark:hover:text-[#090B10] transition-colors shadow-sm group cursor-pointer"
+                >
+                  <span>See the work</span>
+                  <ArrowDown className="w-3.5 h-3.5 group-hover:translate-y-0.5 transition-transform" />
+                </motion.a>
+              </MagneticWrapper>
 
               <motion.a
                 href={USER_INFO.githubUrl}
@@ -144,7 +153,7 @@ const Hero: React.FC<HeroProps> = ({ onNavigate, ready = true }) => {
 
           {/* Right Signal Card Widget */}
           <motion.div
-            style={{ y: cardY }}
+            style={{ y: cardY, scale: cardScale }}
             initial={{ opacity: 0, y: 22 }}
             animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
             transition={{ duration: 0.65, delay: 0.22, ease: EASE_OUT_EXPO }}

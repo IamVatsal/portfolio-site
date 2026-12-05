@@ -4,7 +4,7 @@ import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { USER_INFO } from '../Utils/constants';
 import { Code2, Moon, Sun, FileText, ArrowUpRight, Menu, X } from 'lucide-react';
 import { GithubIcon } from './Icons';
-import { SPRING_SNAPPY, EASE_OUT_EXPO } from './MotionPrimitives';
+import { SPRING_SNAPPY, EASE_OUT_EXPO, MagneticWrapper } from './MotionPrimitives';
 
 export type NavSectionId = 'top' | 'work' | 'experience' | 'skills' | 'writing' | 'contact';
 
@@ -14,7 +14,7 @@ interface NavbarProps {
   onOpenResume: () => void;
   scrolled: boolean;
   activeSection: NavSectionId;
-  onNavigate: (target: string) => void;
+  onNavigate: (target: string, options?: { withTransition?: boolean }) => void;
 }
 
 const NAV_LINKS: { id: Exclude<NavSectionId, 'top'>; label: string; href: string }[] = [
@@ -54,7 +54,7 @@ const Navbar: React.FC<NavbarProps> = ({
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     setMobileMenuOpen(false);
-    onNavigate(href);
+    onNavigate(href, { withTransition: true });
   };
 
   return (
@@ -150,15 +150,17 @@ const Navbar: React.FC<NavbarProps> = ({
               <ArrowUpRight className="w-3 h-3 text-[#2563EB] dark:text-[#60A5FA]" />
             </motion.a>
 
-            <motion.button
-              onClick={onOpenResume}
-              whileHover={{ y: -1 }}
-              whileTap={{ scale: 0.96 }}
-              className="inline-flex items-center gap-1.5 text-xs mono font-medium px-3.5 py-1.5 rounded-lg bg-[#0F172A] dark:bg-[#3B82F6] text-white hover:bg-[#2563EB] dark:hover:bg-[#60A5FA] dark:hover:text-[#090B10] transition-colors shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <FileText className="w-3.5 h-3.5" />
-              <span>Resume</span>
-            </motion.button>
+            <MagneticWrapper strength={4}>
+              <motion.button
+                onClick={onOpenResume}
+                whileHover={{ y: -1 }}
+                whileTap={{ scale: 0.96 }}
+                className="inline-flex items-center gap-1.5 text-xs mono font-medium px-3.5 py-1.5 rounded-lg bg-[#0F172A] dark:bg-[#3B82F6] text-white hover:bg-[#2563EB] dark:hover:bg-[#60A5FA] dark:hover:text-[#090B10] transition-colors shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <FileText className="w-3.5 h-3.5" />
+                <span>Resume</span>
+              </motion.button>
+            </MagneticWrapper>
 
             <motion.button
               onClick={onToggleDarkMode}

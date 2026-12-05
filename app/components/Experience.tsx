@@ -3,15 +3,17 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { EXPERIENCE } from '../Utils/constants';
 import { MapPin, Calendar, CheckCircle2, Building2 } from 'lucide-react';
-import { Reveal, StaggerContainer, StaggerItem, ParallaxLayer, EASE_OUT_EXPO } from './MotionPrimitives';
+import { Reveal, StaggerContainer, StaggerItem, ParallaxLayer, useIsDesktop, EASE_OUT_EXPO } from './MotionPrimitives';
 
 const Experience: React.FC = () => {
+  const isDesktop = useIsDesktop();
+
   return (
-    <section id="experience" className="py-16 md:py-24 relative">
+    <section id="experience" className="py-20 md:py-28 relative">
       <div className="max-w-6xl mx-auto px-6">
         {/* Section Header with Parallax */}
-        <ParallaxLayer offset={14}>
-          <Reveal className="mb-10">
+        <ParallaxLayer offset={42}>
+          <Reveal className="mb-14">
             <div className="flex items-center gap-3 mb-3">
               <span className="mono text-xs font-semibold text-[#2563EB] dark:text-[#60A5FA] tracking-wider">
                 03. Experience
@@ -35,7 +37,7 @@ const Experience: React.FC = () => {
         </ParallaxLayer>
 
         {/* Experience Cards */}
-        <ParallaxLayer offset={18}>
+        <ParallaxLayer offset={isDesktop ? -52 : 20} scaleRange={isDesktop ? [0.975, 0.99] : undefined}>
           <StaggerContainer className="space-y-8">
             {EXPERIENCE.map((exp) => (
               <StaggerItem key={exp.id}>

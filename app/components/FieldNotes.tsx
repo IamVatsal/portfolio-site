@@ -12,6 +12,7 @@ import {
   useIsDesktop,
   EASE_OUT_EXPO,
 } from './MotionPrimitives';
+import SectionBackdrop from './SectionBackdrop';
 
 interface FieldNotesProps {
   onSelectNote: (note: FieldNote) => void;
@@ -21,11 +22,12 @@ const FieldNotes: React.FC<FieldNotesProps> = ({ onSelectNote }) => {
   const isDesktop = useIsDesktop();
 
   return (
-    <section id="writing" className="py-20 md:py-28 relative">
-      <div className="max-w-6xl mx-auto px-6">
+    <section id="writing" className="py-24 md:py-32 relative overflow-hidden">
+      <SectionBackdrop variant="notes" />
+      <div className="max-w-6xl mx-auto px-6 relative z-10">
         {/* Section Header with Parallax */}
-        <ParallaxLayer offset={14}>
-          <Reveal className="mb-12">
+        <ParallaxLayer offset={44}>
+          <Reveal className="mb-16">
             <div className="flex items-center gap-3 mb-3">
               <span className="mono text-xs font-semibold text-[#2563EB] dark:text-[#60A5FA] tracking-wider">
                 05. Field Notes
@@ -61,13 +63,17 @@ const FieldNotes: React.FC<FieldNotesProps> = ({ onSelectNote }) => {
             const isFeatured = note.featured;
             const columnOffset = isDesktop
               ? index % 3 === 1
-                ? 28
-                : 12
-              : 8;
+                ? 105
+                : 28
+              : 18;
 
             return (
               <StaggerItem key={note.id} className="h-full">
-                <ParallaxLayer offset={columnOffset} className="h-full">
+                <ParallaxLayer
+                  offset={columnOffset}
+                  scaleRange={isDesktop ? [0.975, 0.985] : undefined}
+                  className="h-full"
+                >
                   <motion.article
                     whileHover={{ y: -4 }}
                     transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}

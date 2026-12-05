@@ -15,11 +15,11 @@ const Philosophy: React.FC = () => {
   const isDesktop = useIsDesktop();
 
   return (
-    <section id="philosophy" className="py-20 md:py-28 relative">
+    <section id="philosophy" className="py-24 md:py-32 relative">
       <div className="max-w-6xl mx-auto px-6">
         {/* Section Header with Parallax */}
-        <ParallaxLayer offset={14}>
-          <Reveal className="mb-12">
+        <ParallaxLayer offset={42}>
+          <Reveal className="mb-16">
             <div className="flex items-center gap-3 mb-3">
               <span className="mono text-xs font-semibold text-[#2563EB] dark:text-[#60A5FA] tracking-wider">
                 06. Working Theory
@@ -47,13 +47,17 @@ const Philosophy: React.FC = () => {
           {PHILOSOPHY.map((item, index) => {
             const columnOffset = isDesktop
               ? index % 3 === 1
-                ? 28
-                : 12
-              : 8;
+                ? 94
+                : 26
+              : 18;
 
             return (
               <StaggerItem key={item.number} className="h-full">
-                <ParallaxLayer offset={columnOffset} className="h-full">
+                <ParallaxLayer
+                  offset={columnOffset}
+                  scaleRange={isDesktop ? [0.975, 0.985] : undefined}
+                  className="h-full"
+                >
                   <motion.div
                     whileHover={{ y: -3 }}
                     transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}

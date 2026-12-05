@@ -5,6 +5,7 @@ import { Project } from '../Utils/types';
 import { PROJECTS } from '../Utils/constants';
 import { ArrowUpRight, Eye } from 'lucide-react';
 import { Reveal, ParallaxLayer, useIsDesktop, SPRING_SNAPPY, EASE_OUT_EXPO } from './MotionPrimitives';
+import SectionBackdrop from './SectionBackdrop';
 
 interface ProjectsProps {
   onSelectProject: (project: Project) => void;
@@ -28,11 +29,12 @@ const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
     filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
 
   return (
-    <section id="work" className="py-20 md:py-28 relative">
-      <div className="max-w-6xl mx-auto px-6">
+    <section id="work" className="py-24 md:py-32 relative overflow-hidden">
+      <SectionBackdrop variant="projects" />
+      <div className="max-w-6xl mx-auto px-6 relative z-10">
         {/* Section Header with Parallax */}
-        <ParallaxLayer offset={14}>
-          <Reveal className="mb-12">
+        <ParallaxLayer offset={40}>
+          <Reveal className="mb-16">
             <div className="flex items-center justify-between mb-3">
               <span className="mono text-xs font-semibold text-[#2563EB] dark:text-[#60A5FA] tracking-wider">
                 02. Selected Work
@@ -88,9 +90,9 @@ const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
             {filteredProjects.map((project, index) => {
               const columnOffset = isDesktop
                 ? index % 2 === 0
-                  ? 12
-                  : 30
-                : 8;
+                  ? 28
+                  : 94
+                : 18;
 
               return (
                 <motion.div
@@ -106,7 +108,11 @@ const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
                   }}
                   className="h-full"
                 >
-                  <ParallaxLayer offset={columnOffset} className="h-full">
+                  <ParallaxLayer
+                    offset={columnOffset}
+                    scaleRange={isDesktop ? [0.97, 0.985] : undefined}
+                    className="h-full"
+                  >
                     <motion.article
                       whileHover={{ y: -4 }}
                       transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
