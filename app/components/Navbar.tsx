@@ -177,7 +177,7 @@ const Navbar: React.FC<NavbarProps> = ({
                     exit={{ rotate: 90, scale: 0.5, opacity: 0 }}
                     transition={{ duration: 0.18, ease: EASE_OUT_EXPO }}
                   >
-                    <Sun className="w-4 h-4 text-amber-300" />
+                    <Sun className="w-4 h-4 text-[#60A5FA]" />
                   </motion.span>
                 ) : (
                   <motion.span

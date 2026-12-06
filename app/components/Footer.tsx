@@ -6,11 +6,16 @@ import { Code2, ArrowUpRight, ArrowDown, ArrowUp } from 'lucide-react';
 import { SPRING_SNAPPY } from './MotionPrimitives';
 
 interface FooterProps {
-  onOpenResume: () => void;
+  // onOpenResume: () => void;
   onNavigate: (target: string) => void;
 }
 
-const Footer: React.FC<FooterProps> = ({ onOpenResume, onNavigate }) => {
+const handleOpenPdf = () => {
+    window.open(USER_INFO.resumeUrl, '_blank', 'noopener,noreferrer');
+  };
+
+
+const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   return (
     <footer className="w-full bg-[#F8FAFC] dark:bg-[#090B10] border-t border-[#E2E8F0] dark:border-[#1E293B] py-16 text-[#0F172A] dark:text-[#CBD5E1] transition-colors">
       <div className="max-w-6xl mx-auto px-6">
@@ -68,7 +73,7 @@ const Footer: React.FC<FooterProps> = ({ onOpenResume, onNavigate }) => {
                 </li>
                 <li>
                   <a
-                    href={USER_INFO.siteUrl}
+                    href={USER_INFO.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-[#334155] dark:text-[#CBD5E1] hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors"
@@ -88,10 +93,10 @@ const Footer: React.FC<FooterProps> = ({ onOpenResume, onNavigate }) => {
               <ul className="space-y-2.5 text-xs mono">
                 <li>
                   <button
-                    onClick={onOpenResume}
+                    onClick={handleOpenPdf}
                     className="inline-flex items-center gap-1 text-[#334155] dark:text-[#CBD5E1] hover:text-[#2563EB] dark:hover:text-[#60A5FA] transition-colors text-left cursor-pointer"
                   >
-                    <span>Resume PDF</span>
+                    <span>Resume</span>
                     <ArrowDown className="w-3 h-3 text-[#2563EB] dark:text-[#60A5FA]" />
                   </button>
                 </li>

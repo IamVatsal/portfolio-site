@@ -27,7 +27,7 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
   }, [isOpen, onClose]);
 
   const handleOpenPdf = () => {
-    window.open('https://iamvatsal.github.io/My-Resume/cv.pdf', '_blank', 'noopener,noreferrer');
+    window.open(USER_INFO.resumeUrl, '_blank', 'noopener,noreferrer');
   };
 
   return (
