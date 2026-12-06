@@ -272,7 +272,7 @@ const App: React.FC = () => {
 
         {/* Footer */}
         <Footer
-          onOpenResume={() => setIsResumeOpen(true)}
+          // onOpenResume={() => setIsResumeOpen(true)}
           onNavigate={scrollToSection}
         />
 
