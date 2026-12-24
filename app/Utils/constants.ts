@@ -198,7 +198,7 @@ export const PROJECTS: Project[] = [
         summary:
             'A retrieval-augmented generation pipeline using vector embeddings, Qdrant, and query rewriting to prioritize grounded technical answers.',
         category: 'ai',
-        tech: ['Next.js', 'TypeScript', 'Qdrant', 'LangChain', 'OpenAI'],
+        tech: ['Next.js', 'TypeScript', 'Qdrant', 'LangChain', 'Gemini'],
         problem:
             'Generic LLMs hallucinate critical API versions, edge-case system parameters, and architecture dependencies when asked nuanced technical engineering questions.',
         solution:
